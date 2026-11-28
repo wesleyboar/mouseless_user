@@ -1,36 +1,36 @@
-# mouseless_user
+# Mouseless config
 
-Mouseless's keymap and settings (`config.yaml`), version-controlled. Plan: `../mouseless-config-plan.md`.
+This repo is the shared Mouseless configuration for both macOS accounts on this
+Mac. Mouseless reads the real file here through a symlink:
 
-## Install (method 1: symlink)
-
-Quit Mouseless, back up the live file, then:
-
-```bash
-MLS="$HOME/Library/Application Support/Mouseless"
-mv "$MLS/configs/config.yaml" "$MLS/configs/config.yaml.orig"
-ln -s /Users/Shared/_accessibility/mouseless_user/config.yaml "$MLS/configs/config.yaml"
+```text
+~/Library/Application Support/Mouseless/configs/config.yaml
+  -> /Users/Shared/_accessibility/mouseless_user/config.yaml
 ```
 
-Never commit `licenses/` or `logs/` (see `.gitignore`).
+## Important settings
 
-## Bindings the Talon/Joy-Con setup depends on
+These bindings support the Talon/Joy-Con setup:
 
-- `toggle free mode`: Option tap only (F13 not bound)
-- `exit free mode`: unbound (Escape not bound)
-- free-mode wheel up/down/left/right: F17-F20
+- Toggle free mode: Right Shift tap (Talon follows it)
+- Move up/left/down/right: I/J/K/L (leaves arrows free for Control+arrows;
+  Talon sends Joy-Con ABXY as these)
+- Hold for speed decrease: A (Joy-Con R)
+- Free-mode wheel up/down/left/right: Shift+I/J/K/L, plus F17/F18/F19/F20
+  (right stick)
 - `free_mode_auto_off_s: 0`
 
-## Test results
+Escape: Talon's notes call for `exit free mode` to be unbound. The saved config
+binds it to Escape, and Escape was confirmed working on 2026-11-27.
 
-- T1 (2026-11-20): PASS. Two UI saves, symlink survived, changes landed in the repo file (Mouseless writes in place).
-- T4 (2026-11-20): NOISY. The first save rewrites whole numbers as floats (`5` -> `5.0`, `1` -> `1.0`) across the file. Commit that normalization as its own commit, so later diffs show only real changes.
-- T2 (2026-11-20): PASS. After a restart the settings and the symlink were intact.
-- T3 (2026-11-20): PASS on restart. A hand edit to the repo file shows in Settings after a restart. No live reload: an edit made while Mouseless was running did not appear in an open Settings window. Whether closing and reopening Settings reloads was not confirmed, so restart Mouseless after hand-editing the file.
-- T5 (2026-11-20, `wbomar`): PASS. The app config symlink survived saving; changing `colorParamInput` from `none` to `rgbHex` and `window_opacity` from `1.0` to `0.5` produced a clean diff in the shared repo. The test changes were reverted and Mouseless was quit.
-- T6 (2026-11-20): PASS. After `wbomar`'s save `wpersonal` restarted Mouseless, saved a change, and the symlink survived. File ownership follows whoever saved last (the file stays group-writable), and there is no merge: the last save wins.
-- Still to do: T7 (next app update), T8 (rollback).
+## Gotchas
 
-## Fallback (method 2)
+- Restart Mouseless after hand-editing the file or after the other account saves;
+  Mouseless does not live-reload the shared file.
+- The last account to save wins. Two running copies do not merge changes.
+- Keep `config.yaml` group-writable so both accounts can save it:
+  `chmod g+w config.yaml`.
+- The first UI save may normalize whole numbers as floats, creating a noisy diff.
+- Do not commit `licenses/`, `logs/`, or `.DS_Store`.
 
-If Mouseless replaces the symlink on save, restore the real file and use a copy script like `joymapper_user/sync-settings.sh`.
+The symlink behavior was tested successfully for both accounts on 2026-11-20.

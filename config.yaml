@@ -53,9 +53,9 @@ grid_configs:
     num_cells_y: 1
   - border_width: 1.0
     callback: build_cell_strings
-    keys: QWERT YUIOP ASDFG HJKL; ZXCVB NM,./
+    keys: QWERT YUIOP ASDFG HJKL;
     num_cells_x: 1
-    num_cells_y: 30
+    num_cells_y: 10
   - border_width: 0.0
     callback: apply_strings_and_subgrid_to_cells
     keys: ''
@@ -291,7 +291,7 @@ keymaps:
     enter label mode: null
     execute mouse action: Space
     execute mouse move: OptionLeft tap
-    exit free mode: null
+    exit free mode: Escape
     exit label mode: null
     force overlay resize: null
     forward click: null
@@ -317,27 +317,21 @@ keymaps:
     jump to right edge: null
     jump to top: null
     left click: null
-    left mouse button:
-    - ShiftRight tap
-    - ShiftLeft tap
+    left mouse button: Space
     left mouse button (w/o overlay): null
     middle click: null
-    middle mouse button:
-    - E
-    - .
+    middle mouse button: E
     middle mouse button (w/o overlay): null
-    move down: ArrowDown
-    move left: ArrowLeft
-    move right: ArrowRight
-    move up: ArrowUp
+    move down: K
+    move left: J
+    move right: L
+    move up: I
     release hold/drag: Escape
     repeat last mouse action: null
     right click: null
-    right mouse button:
-    - R
-    - /
+    right mouse button: R
     right mouse button (w/o overlay): null
-    show overlay: CommandLeft tap
+    show overlay: null
     subgrid nudge down:
     - D
     - K
@@ -355,21 +349,21 @@ keymaps:
     toggle app enabled: null
     toggle continuous mode: null
     toggle continuous mode until closed: '1'
-    toggle free mode: Option tap
+    toggle free mode: ShiftRight tap
     toggle label mode: shift+CommandLeft tap
-    toggle overlay: null
+    toggle overlay: CommandLeft tap
     toggle overlay lock: null
     undo last key: Backspace
     wheel down:
-    - Option+ArrowDown
+    - Shift+K
     - F18
     wheel down fast: null
     wheel left:
-    - Option+ArrowLeft
+    - Shift+J
     - F19
     wheel left fast: null
     wheel right:
-    - Option+ArrowRight
+    - Shift+L
     - F20
     wheel right fast: null
     wheel step down: null
@@ -381,7 +375,7 @@ keymaps:
     wheel step up: null
     wheel step up large: null
     wheel up:
-    - Option+ArrowUp
+    - Shift+I
     - F17
     wheel up fast: null
   name: mac
