@@ -305,7 +305,9 @@ keymaps:
     hold for middle button: null
     hold for move: OptionLeft
     hold for right button: CommandRight
-    hold for speed decrease: A
+    hold for speed decrease:
+    - A
+    - Shift
     hold for speed increase:
     - S
     - D
