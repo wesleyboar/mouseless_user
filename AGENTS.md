@@ -22,7 +22,10 @@ a save from the other account, restart Mouseless before checking the settings.
 
 ## Editing and verification
 
-- Preserve the Talon/Joy-Con bindings documented in `README.md`.
+- `config.yaml` is the only place bindings are recorded. Preserve the
+  Talon/Joy-Con bindings that `talon_user/personal/joycon/BUTTON_MAP.md` says
+  Talon depends on, and update `../layer-map-mouseless-*.svg` after binding
+  changes. Do not restate binding values in READMEs.
 - Review `git diff` after UI saves; the app writes in place, so the symlink
   should survive.
 - The two accounts have no merge behavior: the last save wins.

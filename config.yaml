@@ -41,21 +41,21 @@ general_settings:
   automatically_check_for_updates: true
   check_for_preview_releases: false
   has_enabled_accessibility_for_label_mode__linux: false
-  hide_welcome_screen: false
+  hide_welcome_screen: true
   ignore_update_to_version: ''
 grid_configs:
-- always_show_subgrid: false
+- always_show_subgrid: true
   grid_defn:
   - border_width: 0.0
     callback: build_cell_strings
-    keys: ASDFG HJKL;
-    num_cells_x: 10
-    num_cells_y: 1
+    keys: QWER ASDF ZXCV
+    num_cells_x: 4
+    num_cells_y: 3
   - border_width: 1.0
     callback: build_cell_strings
-    keys: QWERT YUIOP ASDFG HJKL;
-    num_cells_x: 1
-    num_cells_y: 10
+    keys: ''
+    num_cells_x: 4
+    num_cells_y: 3
   - border_width: 0.0
     callback: apply_strings_and_subgrid_to_cells
     keys: ''
@@ -66,8 +66,8 @@ grid_configs:
   nudges_per_cell: 4
   reverse_level_2_keys_on_right: false
   strategy: subgrid
-  subgrid_cols: 10
-  subgrid_mouse_action_keys: QWERT YUIOP ASDFG HJKL; ZXCVB NM,./
+  subgrid_cols: 4
+  subgrid_mouse_action_keys: ''
   subgrid_rows: 3
 keyboard_layout:
   code_to_char:
@@ -290,14 +290,14 @@ keymaps:
     enter free mode: null
     enter label mode: null
     execute mouse action: Space
-    execute mouse move: OptionLeft tap
-    exit free mode: Escape
+    execute mouse move: Tab
+    exit free mode: null
     exit label mode: null
     force overlay resize: null
     forward click: null
     forward mouse button: W
     forward mouse button (w/o overlay): null
-    hide overlay: Escape
+    hide overlay: null
     hold for back button: null
     hold for drag: CommandLeft
     hold for forward button: null
@@ -320,7 +320,9 @@ keymaps:
     left mouse button: Space
     left mouse button (w/o overlay): null
     middle click: null
-    middle mouse button: E
+    middle mouse button:
+    - E
+    - H
     middle mouse button (w/o overlay): null
     move down: K
     move left: J
@@ -329,7 +331,9 @@ keymaps:
     release hold/drag: Escape
     repeat last mouse action: null
     right click: null
-    right mouse button: R
+    right mouse button:
+    - R
+    - ;
     right mouse button (w/o overlay): null
     show overlay: null
     subgrid nudge down:
@@ -344,26 +348,26 @@ keymaps:
     subgrid nudge up:
     - E
     - I
-    switch monitor left: ShiftLeft tap
-    switch monitor right: ShiftRight tap
+    switch monitor left: null
+    switch monitor right: null
     toggle app enabled: null
     toggle continuous mode: null
     toggle continuous mode until closed: '1'
     toggle free mode: ShiftRight tap
     toggle label mode: shift+CommandLeft tap
-    toggle overlay: CommandLeft tap
+    toggle overlay: ShiftLeft tap
     toggle overlay lock: null
     undo last key: Backspace
     wheel down:
-    - Shift+K
+    - ','
     - F18
     wheel down fast: null
     wheel left:
-    - Shift+J
+    - N
     - F19
     wheel left fast: null
     wheel right:
-    - Shift+L
+    - .
     - F20
     wheel right fast: null
     wheel step down: null
@@ -375,7 +379,7 @@ keymaps:
     wheel step up: null
     wheel step up large: null
     wheel up:
-    - Shift+I
+    - M
     - F17
     wheel up fast: null
   name: mac

@@ -8,20 +8,20 @@ Mac. Mouseless reads the real file here through a symlink:
   -> /Users/Shared/_accessibility/mouseless_user/config.yaml
 ```
 
-## Important settings
+## Where the bindings are
 
-These bindings support the Talon/Joy-Con setup:
+Key bindings and behavior settings live only in `config.yaml`. Do not copy
+them into docs; a copy goes stale and misleads. For a picture of the current
+bindings see `../layer-map-mouseless-free.svg` and
+`../layer-map-mouseless-grid.svg`, and update those when `config.yaml` changes.
 
-- Toggle free mode: Right Shift tap (Talon follows it)
-- Move up/left/down/right: I/J/K/L (leaves arrows free for Control+arrows;
-  Talon sends Joy-Con ABXY as these)
-- Hold for speed decrease: A (Joy-Con R)
-- Free-mode wheel up/down/left/right: Shift+I/J/K/L, plus F17/F18/F19/F20
-  (right stick)
-- `free_mode_auto_off_s: 0`
+## Talon/Joy-Con dependencies
 
-Escape: Talon's notes call for `exit free mode` to be unbound. The saved config
-binds it to Escape, and Escape was confirmed working on 2026-11-27.
+Talon follows Mouseless's free mode and sends Joy-Con buttons as Mouseless keys.
+The exact bindings Talon relies on are listed in
+`talon_user/personal/joycon/BUTTON_MAP.md`. If you change the free-mode toggle,
+movement, speed, wheel, or exit bindings, or `free_mode_auto_off_s`, check that
+file and `config.yaml` still agree.
 
 ## Gotchas
 
